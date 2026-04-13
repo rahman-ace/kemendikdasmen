@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail SHTKA</title>
+<link rel="icon" type="image/svg+xml" href="kem.svg">
+<style>
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f1f5f9;
+    margin: 0;
+}
+
+/* HEADER */
+.header-wrapper {
+    background: linear-gradient(135deg, #93c5fd, #bfdbfe);
+    padding: 70px 20px 130px;
+}
+
+/* CONTAINER */
+.main-content {
+    max-width: 950px;
+    margin: auto;
+}
+
+/* TITLE */
+.title {
+    font-size: 42px; /* diperbesar */
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 25px;
+}
+
+/* CARD */
+.card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.07);
+    margin-top: -90px;
+}
+
+/* HEADER NOMOR */
+.header-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 30px;
+    font-size: 20px; /* diperbesar */
+}
+
+.label-bold { font-weight: 700; }
+.value-regular { color: #334155; }
+
+.badge-verified {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* SECTION */
+.section-label {
+    font-weight: 700;
+    margin-bottom: 18px;
+    display: block;
+    color: #334155;
+    font-size: 18px; /* diperbesar */
+}
+
+/* GRID INFO */
+.info-grid-container {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+/* 🔥 INI YANG DIUBAH (VERTIKAL) */
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+/* LABEL */
+.info-item .label {
+    font-size: 13px; /* diperbesar */
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+/* VALUE */
+.info-item .value {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 16px; /* diperbesar */
+}
+
+/* TABLE */
+.table-container {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    padding: 16px;
+    text-align: left;
+    font-size: 15px; /* diperbesar */
+    border-bottom: 2px solid #f1f5f9;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 15px; /* diperbesar */
+}
+
+/* BADGE NILAI */
+.badge-kategori {
+    padding: 6px 14px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.baik { background: #e0f2fe; color: #0369a1; }
+.memadai { background: #fef3c7; color: #92400e; }
+.kurang { background: #fee2e2; color: #991b1b; }
+
+/* SEARCH BOX */
+.search-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-text {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+}
+
+.search-icon {
+    background: #f1f5f9;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.btn-pencarian {
+    border: 1px solid #cbd5e1;
+    padding: 11px 20px;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+/* tombol kecil (bisa kamu sembunyikan kalau mau) */
+.secret-trigger {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background: #334155;
+    color: white;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* menu tersembunyi */
+.secret-menu {
+    position: fixed;
+    bottom: 60px;
+    right: 15px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* isi menu */
+.secret-menu a {
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #1e293b;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.secret-menu a:hover {
+    background: #f1f5f9;
+}
+.secret-trigger {
+    opacity: 0;
+}
+</style>
+</head>
+
+<body>
+    <button onclick="toggleMenu()" class="secret-trigger">☰</button>
+
+    <div id="secretMenu" class="secret-menu">
+        <a href="index.html">Aji A</a>
+        <a href="aji 2.html">Aji B</a>
+        <a href="aji3.html">Aji D</a>
+    </div>
+<!-- HEADER -->
+<div class="header-wrapper">
+    <div class="main-content">
+        <h1 class="title">Detail Sertifikat</h1>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div class="main-content">
+    <div class="card">
+
+        <div class="header-row">
+            <span class="label-bold">Nomor Peserta TKA:</span>
+            <span class="value-regular">T1-23-45-67-8912-3456-7</span>
+            <span class="badge-verified">Terverifikasi</span>
+        </div>
+
+        <span class="section-label">Informasi Keikutsertaan TKA</span>
+
+        <div class="info-grid-container">
+            <div class="info-item">
+                <span class="label">Nama Peserta Didik</span>
+                <span class="value">AJI C</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">Asal Sekolah</span>
+                <span class="value">SMP N 1 BABAT TOMAN</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">Jenjang dan Tahun Ajaran</span>
+                <span class="value">SMA 2026/2027</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">NISN</span>
+                <span class="value">12345678</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">NPSN</span>
+                <span class="value">12121212</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">Tanggal</span>
+                <span class="value">3–4 November 2025</span>
+            </div>
+        </div>
+
+        <span class="section-label">Hasil Capaian</span>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Mata Pelajaran</th>
+                        <th>Nilai</th>
+                        <th>Kategori</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Bahasa Indonesia</td>
+                        <td>88.12</td>
+                        <td><span class="badge-kategori baik">Baik</span></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Matematika</td>
+                        <td>98.50</td>
+                        <td><span class="badge-kategori baik">Baik</span></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Bahasa Inggris</td>
+                        <td>44.16</td>
+                        <td><span class="badge-kategori memadai">Memadai</span></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>IPA</td>
+                        <td>75.77</td>
+                        <td><span class="badge-kategori baik">Baik</span></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>IPS</td>
+                        <td>88.92</td>
+                        <td><span class="badge-kategori Baik">Baik</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="search-box">
+            <div class="search-text">
+                <img src="s.svg" class="search-icon">
+                <span>Lihat nilai peserta lain?</span>
+            </div>
+            <button class="btn-pencarian">Mulai Pencarian</button>
+        </div>
+
+    </div>
+</div>
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById("secretMenu");
+        menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+    }
+    </script>
+</body>
+</html>
